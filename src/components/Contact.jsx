@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Github, Send, Globe, ArrowUpRight, Copy, Check } from 'lucide-react';
+import { Mail, Phone, MapPin, Linkedin, Github, Send, Globe, ArrowUpRight, Copy, Check, MessageCircle } from 'lucide-react';
 
 const contactMethods = [
   { 
@@ -11,6 +11,26 @@ const contactMethods = [
     copyValue: "harishramu9344@gmail.com",
     theme: "from-red-400 to-rose-500",
     glow: "group-hover:shadow-[0_0_30px_-5px_rgba(244,63,94,0.4)]"
+  },
+  { 
+    id: "whatsapp",
+    icon: <MessageCircle size={22} />, 
+    title: "WhatsApp", 
+    value: "+91 93445 08260", 
+    href: "https://wa.me/919344508260",
+    copyValue: "+91 93445 08260",
+    theme: "from-emerald-400 to-green-500",
+    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)]"
+  },
+  { 
+    id: "phone",
+    icon: <Phone size={22} />, 
+    title: "Phone", 
+    value: "+971 58 217 7359", 
+    href: "tel:+971582177359",
+    copyValue: "+971582177359",
+    theme: "from-cyan-400 to-blue-500",
+    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(6,182,212,0.4)]"
   },
   { 
     id: "linkedin",
@@ -26,21 +46,11 @@ const contactMethods = [
     id: "github",
     icon: <Github size={22} />, 
     title: "GitHub", 
-    value: "harishramamoorthy", 
-    href: "https://github.com/harishramamoorthy",
-    copyValue: "https://github.com/harishramamoorthy",
+    value: "harishramamoorth", 
+    href: "https://github.com/harishramamoorth",
+    copyValue: "https://github.com/harishramamoorth",
     theme: "from-gray-500 to-gray-700 dark:from-gray-400 dark:to-gray-600",
     glow: "group-hover:shadow-[0_0_30px_-5px_rgba(107,114,128,0.4)]"
-  },
-  { 
-    id: "phone",
-    icon: <Phone size={22} />, 
-    title: "Phone", 
-    value: "+971 58 217 7359", 
-    href: "tel:+971582177359", // This native tel link triggers the phone dialer
-    copyValue: "+971582177359",
-    theme: "from-emerald-400 to-teal-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)]"
   },
   { 
     id: "location",

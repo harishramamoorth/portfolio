@@ -1,5 +1,5 @@
 
-import { Heart, Github, Linkedin, Mail, ArrowUp, ChevronRight } from 'lucide-react';
+import { Heart, Github, Linkedin, Mail, MessageCircle, ArrowUp, ChevronRight } from 'lucide-react';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -77,7 +77,20 @@ const Footer = () => {
             
             <div className="flex flex-col gap-3">
               <a 
-                href="https://github.com/harishramamoorthy" 
+                href="https://wa.me/919344508260" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="group relative flex items-center gap-3 p-1 rounded-xl bg-gray-50 dark:bg-[#0a0f1c] border border-gray-200 dark:border-white/5 overflow-hidden transition-all hover:border-emerald-500/30 hover:shadow-md hover:shadow-emerald-500/10"
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="relative p-2.5 rounded-lg bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-white transition-colors group-hover:bg-emerald-500 group-hover:text-white">
+                  <MessageCircle size={18} />
+                </div>
+                <span className="relative font-bold text-sm text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 transition-colors">+91 93445 08260 (WhatsApp)</span>
+              </a>
+
+              <a 
+                href="https://github.com/harishramamoorth" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="group relative flex items-center gap-3 p-1 rounded-xl bg-gray-50 dark:bg-[#0a0f1c] border border-gray-200 dark:border-white/5 overflow-hidden transition-all hover:border-gray-300 dark:hover:border-white/20 hover:shadow-md"

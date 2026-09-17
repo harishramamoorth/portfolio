@@ -1,7 +1,7 @@
 // src/components/Hero.jsx
 import { useEffect, useState, useRef } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
-import { Github, Linkedin, Download, MapPin, Phone, Briefcase, VolumeX, Volume2 } from 'lucide-react';
+import { Github, Linkedin, Download, MapPin, Phone, MessageCircle, Briefcase, VolumeX, Volume2 } from 'lucide-react';
 
 const Hero = ({ isLoading }) => {
   // Parallax tracking for background orbs
@@ -178,21 +178,21 @@ const Hero = ({ isLoading }) => {
               </motion.div>
             </h1>
 
-            <motion.div variants={textItem} className="flex items-center flex-wrap gap-2 sm:gap-3 text-lg sm:text-2xl mb-4 sm:mb-6 font-bold tracking-tight">
-              <span className="text-gray-800 dark:text-gray-200">MERN Stack Developer</span>
-              <span className="text-gray-400 dark:text-gray-600 hidden sm:inline">|</span>
-              <span className="text-cyan-600 dark:text-cyan-400">MCA Graduate</span>
+            <motion.div variants={textItem} className="flex items-center flex-wrap gap-2 sm:gap-3 text-sm sm:text-lg mb-4 sm:mb-6 font-bold tracking-tight">
+              <span className="text-gray-800 dark:text-gray-200">MERN Stack & Full-Stack Developer</span>
+              <span className="text-gray-400 dark:text-gray-600 hidden sm:inline">•</span>
+              <span className="text-cyan-600 dark:text-cyan-400">IT & Application Support</span>
             </motion.div>
 
             <motion.p variants={textItem} className="text-gray-600 dark:text-gray-400 text-base sm:text-lg md:text-xl max-w-xl mb-8 sm:mb-10 leading-relaxed font-medium text-left">
-              Developed and deployed a full-stack web application using the MERN stack, handling both frontend and backend, and gaining hands-on experience in building end-to-end projects.
+              Developed and deployed full-stack web applications using the MERN stack (React.js, Node.js, Express.js, MongoDB, AWS), specializing in application troubleshooting, IT support, and responsive dashboard workflows.
             </motion.p>
 
             <motion.div variants={textItem} className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8 sm:mb-12 w-full sm:w-auto">
               <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href="#projects" onClick={scrollToProjects} className="group flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyan-500 to-blue-600 text-white rounded-2xl font-bold transition-all shadow-xl shadow-cyan-500/20 text-base">
                 View Projects <Briefcase size={20} className="group-hover:rotate-12 transition-transform" />
               </motion.a>
-              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href="/Worksample/Harish-Resume-UAE.pdf" download="Harish-Resume-UAE.pdf" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-[#1e2436] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white rounded-2xl font-bold transition-all shadow-sm text-base">
+              <motion.a whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} href="/Harish-Resume.pdf" download="Harish-Resume.pdf" target="_blank" rel="noopener noreferrer" className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-white dark:bg-[#1e2436] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white rounded-2xl font-bold transition-all shadow-sm text-base">
                 Resume <Download size={20} />
               </motion.a>
             </motion.div>
@@ -205,6 +205,7 @@ const Hero = ({ isLoading }) => {
               <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm font-bold tracking-wide">
                 <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><MapPin size={16} className="text-cyan-500" /> Dubai, UAE</span>
                 <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><Phone size={16} className="text-cyan-500" /> +971 58 217 7359</span>
+                <a href="https://wa.me/919344508260" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-emerald-500 transition-colors"><MessageCircle size={16} className="text-emerald-500" /> +91 93445 08260</a>
               </div>
             </motion.div>
           </motion.div>
