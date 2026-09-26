@@ -1,13 +1,18 @@
 // src/components/Skills.jsx
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Database, Server, Cpu, Terminal, HardDrive, Layout, Cloud, Github, Wrench, ShieldCheck } from 'lucide-react';
+import { Database, Server, Cpu, Terminal, HardDrive, Layout, Cloud, Github, Wrench, ShieldCheck, Zap, Code } from 'lucide-react';
 
 const skills = [
- 
-  { name: "Application Support", fullName: "App Support & Troubleshooting", level: 90, icon: <Wrench size={28} className="text-purple-400" />, color: "from-purple-400 to-indigo-500", desc: "Issue Resolution & Monitoring" },
+  { name: "React.js / Next.js", fullName: "React.js & Next.js Frameworks", level: 85, icon: <Zap size={28} className="text-cyan-400" />, color: "from-cyan-400 to-blue-500", desc: "Frontend & Fullstack Frameworks" },
+  { name: "Node.js / Express", fullName: "Node.js & Express.js Backend", level: 80, icon: <Server size={28} className="text-emerald-400" />, color: "from-emerald-400 to-green-500", desc: "REST APIs & Backend Logic" },
+  { name: "Python / Django", fullName: "Python & Django Development", level: 75, icon: <Code size={28} className="text-yellow-400" />, color: "from-yellow-400 to-orange-500", desc: "Data Processing & Web Apps" },
+  { name: "MongoDB / SQL", fullName: "MongoDB & Database Systems", level: 78, icon: <Database size={28} className="text-teal-400" />, color: "from-teal-400 to-cyan-500", desc: "NoSQL & Relational Databases" },
+  { name: "HTML/CSS / Tailwind", fullName: "HTML5, CSS3 & Tailwind CSS", level: 90, icon: <Layout size={28} className="text-pink-400" />, color: "from-pink-400 to-rose-500", desc: "Responsive UI & Styling" },
+  { name: "Git & GitHub", fullName: "Git Version Control & GitHub", level: 85, icon: <Github size={28} className="text-slate-300" />, color: "from-slate-400 to-gray-600", desc: "Code Management & CI/CD" },
+  { name: "Cloud & AWS", fullName: "AWS EC2 & Cloud Deployment", level: 75, icon: <Cloud size={28} className="text-sky-400" />, color: "from-sky-400 to-blue-600", desc: "Hosting & Server Deployment" },
+  // { name: "Application Support", fullName: "App Support & Troubleshooting", level: 90, icon: <Wrench size={28} className="text-purple-400" />, color: "from-purple-400 to-indigo-500", desc: "Issue Resolution & Monitoring" },
   { name: "IT & Tech Support", fullName: "IT & Systems Support", level: 85, icon: <ShieldCheck size={28} className="text-blue-500" />, color: "from-blue-400 to-cyan-500", desc: "Hardware, LAN/WAN & OS" },
- 
 ];
 
 const Skills = () => {
