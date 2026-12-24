@@ -16,9 +16,9 @@ const contactMethods = [
     id: "whatsapp",
     icon: <MessageCircle size={22} />, 
     title: "WhatsApp", 
-    value: "+91 93445 08260", 
-    href: "https://wa.me/919344508260",
-    copyValue: "+91 93445 08260",
+    value: "+971 58 217 7359", 
+    href: "https://wa.me/971582177359",
+    copyValue: "+971 58 217 7359",
     theme: "from-emerald-400 to-green-500",
     glow: "group-hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)]"
   },
@@ -26,11 +26,21 @@ const contactMethods = [
     id: "phone",
     icon: <Phone size={22} />, 
     title: "Phone", 
-    value: "+971 58 217 7359", 
-    href: "tel:+971582177359",
-    copyValue: "+971582177359",
+    value: "+971 50 620 9017", 
+    href: "tel:+971506209017",
+    copyValue: "+971506209017",
     theme: "from-cyan-400 to-blue-500",
     glow: "group-hover:shadow-[0_0_30px_-5px_rgba(6,182,212,0.4)]"
+  },
+  { 
+    id: "india-phone",
+    icon: <Phone size={22} />, 
+    title: "India Phone", 
+    value: "+91 93445 08260", 
+    href: "tel:+919344508260",
+    copyValue: "+919344508260",
+    theme: "from-indigo-400 to-cyan-500",
+    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(99,102,241,0.4)]"
   },
   { 
     id: "linkedin",

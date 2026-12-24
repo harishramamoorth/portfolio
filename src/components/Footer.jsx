@@ -77,7 +77,7 @@ const Footer = () => {
             
             <div className="flex flex-col gap-3">
               <a 
-                href="https://wa.me/919344508260" 
+                href="https://wa.me/971582177359" 
                 target="_blank" 
                 rel="noopener noreferrer"
                 className="group relative flex items-center gap-3 p-1 rounded-xl bg-gray-50 dark:bg-[#0a0f1c] border border-gray-200 dark:border-white/5 overflow-hidden transition-all hover:border-emerald-500/30 hover:shadow-md hover:shadow-emerald-500/10"
@@ -86,7 +86,7 @@ const Footer = () => {
                 <div className="relative p-2.5 rounded-lg bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-white transition-colors group-hover:bg-emerald-500 group-hover:text-white">
                   <MessageCircle size={18} />
                 </div>
-                <span className="relative font-bold text-sm text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 transition-colors">+91 93445 08260 (WhatsApp)</span>
+                <span className="relative font-bold text-sm text-gray-700 dark:text-gray-300 group-hover:text-emerald-500 transition-colors">+971 58 217 7359 (WhatsApp)</span>
               </a>
 
               <a 

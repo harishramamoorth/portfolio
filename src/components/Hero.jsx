@@ -204,8 +204,9 @@ const Hero = ({ isLoading }) => {
               </div>
               <div className="flex flex-wrap items-center gap-3 sm:gap-6 text-xs sm:text-sm font-bold tracking-wide">
                 <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><MapPin size={16} className="text-cyan-500" /> Dubai, UAE</span>
-                <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><Phone size={16} className="text-cyan-500" /> +971 58 217 7359</span>
-                <a href="https://wa.me/919344508260" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-emerald-500 transition-colors"><MessageCircle size={16} className="text-emerald-500" /> +91 93445 08260</a>
+                <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><Phone size={16} className="text-cyan-500" /> +971 50 620 9017</span>
+                <span className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400"><Phone size={16} className="text-cyan-500" /> +91 93445 08260</span>
+                <a href="https://wa.me/971582177359" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-emerald-500 transition-colors"><MessageCircle size={16} className="text-emerald-500" /> +971 58 217 7359</a>
               </div>
             </motion.div>
           </motion.div>

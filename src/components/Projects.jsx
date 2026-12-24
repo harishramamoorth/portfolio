@@ -4,6 +4,16 @@ import LiquidGlassCard from './LiquidGlassCard';
 
 const projects = [
   {
+    title: "FinTax AI Agent",
+    company: "Automated Bookkeeping & Accounting Platform",
+    tech: ["Next.js 14", "TypeScript", "Tailwind CSS", "PostgreSQL", "Managed LLM APIs"],
+    desc: "Developed an automated bookkeeping and accounting platform using Next.js 14, TypeScript, Tailwind CSS, PostgreSQL, and managed LLM APIs to extract structured financial entries from scanned receipts and bank statements mapped to the SKR 03 chart of accounts. Automated compliant DATEV EXTF Format 700 CSV exports across role-specific client, staff, and admin portals with streamlined upload queues, validation checks, and human-in-the-loop review workflows.",
+    github: "#",
+    live: "https://fintax-phi.vercel.app",
+    stars: 5,
+    image: "/project/fintax.jpg",
+  },
+  {
     title: "StaffIn",
     company: "Multi-Tenant HRMS SaaS Platform",
     tech: ["React.js", "Node.js", "Express.js", "MongoDB", "Hostinger"],
