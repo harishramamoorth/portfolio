@@ -1,187 +1,198 @@
-
-import { Award, FileText, Image as ImageIcon, Eye, Download, ShieldCheck, Building2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
+import { ArrowDownRight, Download, ExternalLink, Eye, Clock, X } from 'lucide-react';
 
 const certifications = [
   {
-    name: "Web Development (HTML, CSS, JS)",
-    type: "PDF Document",
-    place: "T4TEQ",
-    description: "Comprehensive training in frontend architecture, responsive design, and modern web development principles.",
-    file: "/cretificate/wed%20development.pdf",
-    icon: <FileText size={18} />,
-    theme: "from-cyan-400 via-blue-500 to-indigo-600",
-    borderGlow: "group-hover:from-cyan-400 group-hover:to-blue-600",
-    shadow: "group-hover:shadow-[0_0_40px_-10px_rgba(6,182,212,0.4)]",
-    btnTheme: "from-cyan-500 to-blue-600 shadow-cyan-500/25"
+    id: 't4teq-web', title: 'Web Development (HTML, CSS, JS)', institution: 'T4TEQ', type: 'pdf',
+    fileUrl: '/cretificate/wed%20development.pdf', fileName: 'T4TEQ-Web-Development.pdf',
+    desc: 'Frontend architecture, responsive design and modern web development principles.',
   },
   {
-    name: "Core Java Programming",
-    type: "Image Credential",
-    place: "Billianz Academy",
-    description: "In-depth study of Object-Oriented Programming (OOP), Java fundamentals, and core application development logic.",
-    file: "/cretificate/java.jpg",
-    icon: <ImageIcon size={18} />,
-    theme: "from-orange-400 via-red-500 to-rose-600",
-    borderGlow: "group-hover:from-orange-400 group-hover:to-red-600",
-    shadow: "group-hover:shadow-[0_0_40px_-10px_rgba(249,115,22,0.4)]",
-    btnTheme: "from-orange-500 to-red-600 shadow-orange-500/25"
+    id: 'billianz-java', title: 'Core Java Programming', institution: 'Billianz Academy', type: 'image',
+    fileUrl: '/cretificate/java.jpg', fileName: 'Billianz-Core-Java.jpg',
+    desc: 'Object-oriented programming, Java fundamentals and core application development.',
   },
   {
-    name: "Python Foundation",
-    type: "Certified Credential",
-    place: "Infosys Springboard",
-    description: "Foundational certification covering Python syntax, data structures, algorithm logic, and object-oriented programming.",
-    file: "#",
-    icon: <Award size={18} />,
-    theme: "from-emerald-400 via-teal-500 to-cyan-600",
-    borderGlow: "group-hover:from-emerald-400 group-hover:to-teal-600",
-    shadow: "group-hover:shadow-[0_0_40px_-10px_rgba(16,185,129,0.4)]",
-    btnTheme: "from-emerald-500 to-teal-600 shadow-emerald-500/25"
+    id: 'infosys-python', title: 'Python Foundation', institution: 'Infosys Springboard', type: 'unavailable',
+    fileUrl: null, fileName: null,
+    desc: 'Python syntax, data structures, algorithm logic and object-oriented programming.',
   },
   {
-    name: "Internship Certificate",
-    type: "PDF Document",
-    place: "SSS Smart Tech",
-    description: "Hands-on internship experience in a professional tech environment, gaining practical skills and industry exposure.",
-    file: "/cretificate/SSS Smart tech certificate.pdf",
-    icon: <FileText size={18} />,
-    theme: "from-violet-400 via-purple-500 to-fuchsia-600",
-    borderGlow: "group-hover:from-violet-400 group-hover:to-fuchsia-600",
-    shadow: "group-hover:shadow-[0_0_40px_-10px_rgba(139,92,246,0.4)]",
-    btnTheme: "from-violet-500 to-fuchsia-600 shadow-violet-500/25"
+    id: 'sss-internship', title: 'Internship Certificate', institution: 'SSS Smart Tech', type: 'pdf',
+    fileUrl: '/cretificate/SSS%20Smart%20tech%20certificate.pdf', fileName: 'SSS-Smart-Tech-Internship.pdf',
+    desc: 'Hands-on internship in a professional tech environment with real industry exposure.',
   },
 ];
 
-const Certifications = () => {
+// Phones and tablets often cannot draw a PDF inside a page
+const touch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
+const Preview = ({ cert }) => {
+  if (cert.type === 'image') {
+    return <img src={cert.fileUrl} alt={`${cert.title} certificate`} loading="lazy" className="h-full w-full object-contain" />;
+  }
+  if (cert.type === 'pdf' && !touch) {
+    return (
+      <iframe src={`${cert.fileUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`} title={`${cert.title} certificate`}
+        loading="lazy" tabIndex={-1} className="pointer-events-none h-full w-full bg-white" />
+    );
+  }
   return (
-    <section id="certifications" className="py-24 bg-transparent relative overflow-hidden transition-colors duration-300">
+    <span className="flex h-full flex-col items-center justify-center gap-2 p-2 text-center text-xs text-slate-500">
+      {cert.fileUrl ? <Eye size={26} /> : <Clock size={26} />}
+      {cert.fileUrl ? 'Tap to view' : 'Not uploaded yet'}
+    </span>
+  );
+};
 
-      {/* Deep Space Background Pattern & Orbs */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] bg-[radial-gradient(#888_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
-      <div className="absolute top-[30%] left-[-10%] w-[500px] h-[500px] bg-blue-900/10 dark:bg-blue-600/10 blur-[150px] rounded-full pointer-events-none animate-pulse duration-[10s]"></div>
+// Tilt only applies on large screens, where the cards form a fan
+const looks = [
+  'from-lime-300 to-emerald-500 text-slate-950 lg:-rotate-[9deg] lg:translate-y-10',
+  'from-lime-800 to-stone-800 text-white lg:-rotate-3 lg:translate-y-2',
+  'from-red-400 to-red-600 text-white lg:rotate-3 lg:translate-y-2',
+  'from-blue-600 to-indigo-900 text-white lg:rotate-[9deg] lg:translate-y-10',
+];
 
-      <div className="container-custom relative z-10">
+const notes = [
+  { text: `${certifications.length} professional certificates`, pos: 'xl:left-[6%] xl:top-[52%]' },
+  { text: `${new Set(certifications.map((c) => c.institution)).size} issuing institutions`, pos: 'xl:right-[6%] xl:top-[52%]' },
+  { text: 'Web, Java and Python training', pos: 'xl:left-0 xl:top-[84%]' },
+  { text: 'Industry internship', pos: 'xl:right-0 xl:top-[84%]' },
+];
 
-        {/* Premium Header */}
-        <div className="text-center mb-12 sm:mb-20 animate-fade-up">
-          <div className="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-4 sm:mb-6 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-            Credentials
-          </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tighter mb-4 sm:mb-6">
-            My <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">Certifications</span>
-          </h2>
-          <div className="w-20 sm:w-24 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full mx-auto"></div>
-        </div>
-
-        {/* Certifications Grid */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
-          {certifications.map((cert, idx) => (
-
-            /* 1px Glowing Edge Wrapper */
-            <div
-              key={idx}
-              className={`group relative p-[1px] rounded-2xl sm:rounded-[2rem] bg-gradient-to-b from-gray-200 to-transparent dark:from-white/10 dark:to-transparent transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-2 ${cert.borderGlow} ${cert.shadow}`}
-            >
-
-              {/* Inner Glass Card */}
-              <div className="relative h-full p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-[2rem] bg-white dark:bg-[#080d1a] overflow-hidden flex flex-col">
-
-                {/* Background Watermark Icon (Gives it a certificate feel) */}
-                <Award className="absolute -bottom-10 -right-10 w-48 h-48 sm:w-64 sm:h-64 text-gray-100 dark:text-white/[0.02] transform -rotate-12 pointer-events-none transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-6" />
-
-                {/* Diagonal Glass Glare */}
-                <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent dark:from-white/5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-700 z-0 rounded-2xl sm:rounded-[2rem]"></div>
-
-                {/* Ambient corner glow */}
-                <div className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${cert.theme} opacity-0 group-hover:opacity-15 blur-3xl transition-opacity duration-700 rounded-full`}></div>
-
-                <div className="relative z-10 flex-grow">
-
-                  {/* Top Row: Icon & Format Badge */}
-                  <div className="flex justify-between items-start mb-6 sm:mb-8">
-                    {/* Glowing Icon Box */}
-                    <div className="relative">
-                      <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${cert.theme} blur-md opacity-40 group-hover:opacity-80 transition-opacity duration-500`}></div>
-                      <div className={`relative p-3 sm:p-3.5 rounded-2xl bg-gradient-to-br ${cert.theme} text-white shadow-lg transform transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
-                        {cert.icon}
-                      </div>
-                    </div>
-
-                    {/* Format Type Badge */}
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-4 sm:py-1.5 rounded-full bg-gray-100 dark:bg-[#151f38] border border-gray-200 dark:border-white/5 text-[10px] sm:text-xs font-bold text-gray-600 dark:text-gray-400 uppercase tracking-widest shadow-sm">
-                      {cert.type}
-                    </span>
-                  </div>
-
-                  {/* Title & Details Area */}
-                  <div className="mb-6 sm:mb-8">
-                    {/* Verified Seal */}
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 mb-3 sm:mb-4 rounded-md bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20">
-                      <ShieldCheck size={13} className="text-emerald-600 dark:text-emerald-400" />
-                      <span className="text-[10px] sm:text-[11px] font-black text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">Verified Credential</span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-gray-900 dark:text-white tracking-tight leading-tight mb-2 sm:mb-3 break-words group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-gray-900 group-hover:to-gray-500 dark:group-hover:from-white dark:group-hover:to-gray-400 transition-all duration-300">
-                      {cert.name}
-                    </h3>
-
-                    {/* Institution / Place */}
-                    <p className="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3 sm:mb-5">
-                      <Building2 size={15} className="text-cyan-500 shrink-0" />
-                      <span>{cert.place}</span>
-                    </p>
-
-                    {/* 2-Line Description */}
-                    <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed line-clamp-3 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300">
-                      {cert.description}
-                    </p>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="relative z-10 flex flex-col xs:flex-row gap-2.5 sm:gap-4 mt-auto pt-4 sm:pt-6 border-t border-gray-100 dark:border-white/10">
-
-                  {/* View Button with Sweeping Shimmer */}
-                  <a
-                    href={cert.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`group/btn flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gradient-to-r text-white text-xs sm:text-sm font-bold shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 relative overflow-hidden ${cert.btnTheme}`}
-                  >
-                    {/* Shimmer Light Ray */}
-                    <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[25deg] group-hover/btn:animate-[shimmer_1.5s_infinite] transition-all z-0"></div>
-
-                    <Eye size={16} className="relative z-10" />
-                    <span className="relative z-10 tracking-wide">View</span>
-                  </a>
-
-                  {/* Download Button */}
-                  <a
-                    href={cert.file}
-                    download
-                    className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 text-gray-800 dark:text-white text-xs sm:text-sm font-bold transition-all border border-gray-200 dark:border-white/5"
-                  >
-                    <Download size={16} />
-                    <span>Download</span>
-                  </a>
-
-                </div>
-
-              </div>
-            </div>
-          ))}
-        </div>
+const FanCard = ({ cert, index, onOpen }) => (
+  <motion.li initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+    transition={{ type: 'spring', stiffness: 90, damping: 15, delay: index * 0.08 }}
+    className="relative min-w-0 hover:z-10 focus-within:z-10 lg:-mx-2 lg:w-72">
+    {/* Phones: preview on the left, details on the right. From 640px: stacked */}
+    <div className={`group relative grid h-full grid-cols-[6.5rem_1fr] grid-rows-[auto_1fr] gap-x-3 rounded-2xl bg-gradient-to-br p-3 shadow-xl transition-transform duration-500 focus-within:rotate-0 sm:flex sm:flex-col sm:p-4 lg:hover:-translate-y-4 lg:hover:rotate-0 lg:hover:scale-105 ${looks[index % looks.length]}`}>
+      <div className="col-start-2 row-start-1 min-w-0">
+        <p className="text-[10px] font-bold uppercase tracking-widest sm:text-xs">{cert.institution}</p>
+        <h3 className="mt-1 font-display text-lg font-black leading-tight sm:mb-3 sm:min-h-[3rem] sm:text-xl">{cert.title}</h3>
       </div>
+      <div className="col-start-1 row-span-2 row-start-1 aspect-[3/4] overflow-hidden rounded-xl bg-white">
+        <Preview cert={cert} />
+      </div>
+      <div className="pointer-events-none relative z-10 col-start-2 row-start-2 mt-2 flex flex-wrap items-end gap-2 self-end sm:mt-3 sm:self-auto">
+        <span className="inline-flex min-h-[40px] items-center gap-1 rounded-full bg-white px-4 text-xs font-bold text-slate-900 sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[11px]">
+          {cert.fileUrl ? <><Eye size={13} /> View</> : <><Clock size={13} /> Pending</>}
+        </span>
+        {cert.fileUrl && (
+          <a href={cert.fileUrl} download={cert.fileName} aria-label={`Download ${cert.title}`}
+            className="pointer-events-auto inline-flex min-h-[40px] items-center gap-1 rounded-full bg-white/90 px-4 text-xs font-bold text-slate-900 transition-colors hover:bg-white sm:min-h-0 sm:px-3 sm:py-1.5 sm:text-[11px]">
+            <Download size={13} /> Download
+          </a>
+        )}
+      </div>
+      {cert.fileUrl && (
+        <button type="button" aria-label={`View ${cert.title}`}
+          onClick={() => (touch && cert.type === 'pdf' ? window.open(cert.fileUrl, '_blank', 'noopener') : onOpen(cert))}
+          className="absolute inset-0 rounded-2xl" />
+      )}
+    </div>
+  </motion.li>
+);
 
-      {/* Required arbitrary animation block for the button shimmer */}
-      <style dangerouslySetInnerHTML={{
-        __html: `
-        @keyframes shimmer {
-          100% { transform: translateX(150%); }
-        }
-      `}} />
-    </section>
+const Certifications = () => {
+  const [selected, setSelected] = useState(null);
+
+  useEffect(() => {
+    if (!selected) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setSelected(null);
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selected]);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <section id="certifications" className="relative overflow-hidden bg-[#FBFBFB] pb-12 pt-12 text-[#232323] md:pb-24 md:pt-20">
+        <div className="relative mx-auto max-w-6xl px-4">
+          <h2 className="text-center font-display text-[clamp(2rem,8.5vw,6rem)] font-black leading-none tracking-tight">
+            {['Certifications', '& Achievements'].map((line, i) => (
+              <motion.span key={line} className="block" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+                transition={{ duration: 0.7, delay: i * 0.15 }}>
+                {line}
+              </motion.span>
+            ))}
+          </h2>
+
+          <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 0.35 }}
+            className="mt-4 flex flex-wrap justify-center gap-2 text-sm sm:mt-5 sm:text-xl">
+            <span className="rounded-full bg-slate-200/70 px-4 py-2 sm:px-6">Credentials:</span>
+            <span className="rounded-full bg-[#00A8FF] px-4 py-2 text-white sm:px-6">@Harish R.</span>
+          </motion.div>
+
+          <ul className="mt-5 grid grid-cols-2 gap-2 sm:mt-7 sm:grid-cols-4 sm:gap-4 xl:static">
+            {notes.map((note, i) => (
+              <li key={note.text} className={`flex items-center gap-2 rounded-xl bg-white p-2 text-xs leading-snug text-slate-500 shadow-sm sm:block sm:bg-transparent sm:p-0 sm:text-sm sm:shadow-none xl:absolute xl:max-w-[8.5rem] ${note.pos}`}>
+                <motion.span className="block w-fit shrink-0 text-orange-500 sm:mb-1" animate={{ x: [0, 4, 0], y: [0, 4, 0] }}
+                  transition={{ duration: 1.6, repeat: Infinity, delay: i * 0.3 }}>
+                  <ArrowDownRight size={18} />
+                </motion.span>
+                {note.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <ul className="mx-auto mt-6 grid max-w-6xl grid-cols-1 gap-3 px-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:flex lg:justify-center lg:gap-0">
+          {certifications.map((cert, i) => (
+            <FanCard key={cert.id} cert={cert} index={i} onOpen={setSelected} />
+          ))}
+        </ul>
+
+        {typeof document !== 'undefined' &&
+          createPortal(
+            <AnimatePresence>
+              {selected && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                  onClick={() => setSelected(null)}
+                  className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 p-3 backdrop-blur-sm">
+                  <motion.div role="dialog" aria-modal="true" aria-label={selected.title}
+                    initial={{ scale: 0.9, y: 30 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.9, y: 30 }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white text-slate-900">
+                    <div className="flex items-center justify-between gap-3 p-4">
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold uppercase text-[#0088d1]">{selected.institution}</p>
+                        <h3 className="truncate font-bold">{selected.title}</h3>
+                      </div>
+                      <button onClick={() => setSelected(null)} aria-label="Close" className="rounded-full bg-slate-100 p-2">
+                        <X size={18} />
+                      </button>
+                    </div>
+                    <div className="flex min-h-0 flex-1 justify-center overflow-auto bg-slate-100 p-3">
+                      {selected.type === 'image' ? (
+                        <img src={selected.fileUrl} alt={selected.title} className="max-h-[65vh] object-contain" />
+                      ) : (
+                        <iframe src={selected.fileUrl} title={selected.title} className="h-[65vh] w-full bg-white" />
+                      )}
+                    </div>
+                    <div className="flex flex-wrap justify-end gap-2 p-3 text-xs font-semibold">
+                      <a href={selected.fileUrl} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 px-4 py-2">
+                        <ExternalLink size={14} /> Open in New Tab
+                      </a>
+                      <a href={selected.fileUrl} download={selected.fileName}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#00A8FF] px-4 py-2 text-white">
+                        <Download size={14} /> Download
+                      </a>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>,
+            document.body
+          )}
+      </section>
+    </MotionConfig>
   );
 };
 

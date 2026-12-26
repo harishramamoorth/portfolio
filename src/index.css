@@ -5,7 +5,7 @@
 /* Optional: Add a smooth scroll to the whole page */
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100vw;
 }
 
@@ -34,12 +34,22 @@ html {
   }
 
   body {
-    background-color: rgb(var(--bg-primary));
-    color: rgb(var(--text-primary));
+    background-color: #ffffff;
+    color: #0a0a0a;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
-    overflow-x: hidden;
+    overflow-x: clip;
     width: 100%;
     max-width: 100vw;
+  }
+
+  .font-display {
+    font-family: 'Barlow Condensed', sans-serif;
+  }
+
+  .font-serif-italic {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
   }
 }
 

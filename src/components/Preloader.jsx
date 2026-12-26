@@ -102,19 +102,19 @@ const Preloader = ({ onComplete }) => {
       initial="hidden"
       animate="show"
       exit="exit"
-      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#020617] overflow-hidden select-none transform-gpu"
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black overflow-hidden select-none transform-gpu"
       style={{ willChange: "transform, opacity" }}
     >
       {/* Subtle Pulsing Background Glow */}
       <motion.div
         variants={glowVariants}
-        className="absolute w-[320px] h-[320px] bg-cyan-500 rounded-full blur-[120px] pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+        className="absolute w-[320px] h-[320px] bg-orange-500 rounded-full blur-[120px] pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
       />
 
       {/* Center Profile Picture Avatar */}
       <motion.div
         variants={avatarVariants}
-        className="relative w-28 h-28 mb-6 rounded-full border-2 border-cyan-400/80 overflow-hidden z-20 shadow-[0_0_30px_rgba(6,182,212,0.5)] transform-gpu"
+        className="relative w-28 h-28 mb-6 rounded-full border-2 border-orange-500/80 overflow-hidden z-20 shadow-[0_0_30px_rgba(6,182,212,0.5)] transform-gpu"
       >
         <img
           src="/IMG_7255.png"
@@ -123,7 +123,7 @@ const Preloader = ({ onComplete }) => {
         />
 
         {/* Inner Ring Glow Flare */}
-        <div className="absolute inset-0 bg-gradient-to-tr from-cyan-400/20 via-transparent to-blue-500/20 pointer-events-none rounded-full" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-orange-500/20 via-transparent to-amber-500/20 pointer-events-none rounded-full" />
       </motion.div>
 
       {/* Text & Loader Content Block */}
@@ -137,7 +137,7 @@ const Preloader = ({ onComplete }) => {
             <motion.span
               key={index}
               variants={letterVariants}
-              className="text-5xl sm:text-7xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 drop-shadow-[0_0_20px_rgba(6,182,212,0.6)]"
+              className="text-5xl sm:text-7xl md:text-8xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-orange-200 to-orange-500 drop-shadow-[0_0_25px_rgba(249,115,22,0.6)]"
             >
               {char}
             </motion.span>
@@ -149,7 +149,7 @@ const Preloader = ({ onComplete }) => {
           variants={subtitleVariants}
           className="mt-4 text-xs sm:text-sm font-bold uppercase tracking-[0.4em] text-gray-300 drop-shadow-md"
         >
-          <span className="text-cyan-400">MERN Stack</span> Developer
+          <span className="text-orange-400">MERN Stack</span> Developer
         </motion.p>
 
         {/* Shimmering Loading Line */}
@@ -163,7 +163,7 @@ const Preloader = ({ onComplete }) => {
             initial={{ x: "-100%" }}
             animate={{ x: "100%" }}
             transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
-            className="w-full h-full bg-gradient-to-r from-transparent via-cyan-400 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.8)]"
+            className="w-full h-full bg-gradient-to-r from-transparent via-orange-500 to-transparent shadow-[0_0_10px_rgba(6,182,212,0.8)]"
           />
         </motion.div>
       </motion.div>

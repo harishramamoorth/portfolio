@@ -50,7 +50,7 @@ function App() {
 
   return (
     // Only hide default cursor on screens supporting hover
-    <div className={`bg-gray-50 dark:bg-[#020617] transition-colors duration-300 min-h-screen ${hasHover ? 'md:cursor-none' : ''}`}>
+    <div className={`bg-white text-neutral-950 transition-colors duration-300 min-h-screen ${hasHover ? 'md:cursor-none' : ''}`}>
 
       {/* <CloudScrollTransition /> */}
 
@@ -78,15 +78,14 @@ function App() {
         <Navbar />
         <main className="pb-16 md:pb-0">
           <Hero isLoading={isLoading} />
-          <About />
-          <Skills />
-          <Experience />
           <Projects />
+          <About />
+          <Experience />
+          <Skills />
           <Education />
           <Certifications />
           <Contact />
         </main>
-        <Footer />
       </motion.div>
 
     </div>

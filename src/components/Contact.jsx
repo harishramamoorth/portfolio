@@ -1,263 +1,188 @@
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Linkedin, Github, Send, Globe, ArrowUpRight, Copy, Check, MessageCircle } from 'lucide-react';
+import { motion, MotionConfig } from 'framer-motion';
+import { ArrowRight, Check, Copy, Github, Linkedin, Mail, MapPin, MessageCircle } from 'lucide-react';
 
-const contactMethods = [
-  { 
-    id: "email",
-    icon: <Mail size={22} />, 
-    title: "Email", 
-    value: "harishramu9344@gmail.com", 
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=harishramu9344@gmail.com",
-    copyValue: "harishramu9344@gmail.com",
-    theme: "from-red-400 to-rose-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(244,63,94,0.4)]"
-  },
-  { 
-    id: "whatsapp",
-    icon: <MessageCircle size={22} />, 
-    title: "WhatsApp", 
-    value: "+971 58 217 7359", 
-    href: "https://wa.me/971582177359",
-    copyValue: "+971 58 217 7359",
-    theme: "from-emerald-400 to-green-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(16,185,129,0.4)]"
-  },
-  { 
-    id: "phone",
-    icon: <Phone size={22} />, 
-    title: "Phone", 
-    value: "+971 50 620 9017", 
-    href: "tel:+971506209017",
-    copyValue: "+971506209017",
-    theme: "from-cyan-400 to-blue-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(6,182,212,0.4)]"
-  },
-  { 
-    id: "india-phone",
-    icon: <Phone size={22} />, 
-    title: "India Phone", 
-    value: "+91 93445 08260", 
-    href: "tel:+919344508260",
-    copyValue: "+919344508260",
-    theme: "from-indigo-400 to-cyan-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(99,102,241,0.4)]"
-  },
-  { 
-    id: "linkedin",
-    icon: <Linkedin size={22} />, 
-    title: "LinkedIn", 
-    value: "/in/harishramamoorthy", 
-    href: "https://www.linkedin.com/in/harishramamoorthy/",
-    copyValue: "https://www.linkedin.com/in/harishramamoorthy/",
-    theme: "from-blue-400 to-blue-600",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(37,99,235,0.4)]"
-  },
-  { 
-    id: "github",
-    icon: <Github size={22} />, 
-    title: "GitHub", 
-    value: "harishramamoorth", 
-    href: "https://github.com/harishramamoorth",
-    copyValue: "https://github.com/harishramamoorth",
-    theme: "from-gray-500 to-gray-700 dark:from-gray-400 dark:to-gray-600",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(107,114,128,0.4)]"
-  },
-  { 
-    id: "location",
-    icon: <MapPin size={22} />, 
-    title: "Location", 
-    value: "Dubai, UAE", 
-    href: null,
-    copyValue: null, 
-    theme: "from-orange-400 to-amber-500",
-    glow: "group-hover:shadow-[0_0_30px_-5px_rgba(245,158,11,0.4)]"
-  }
+const EMAIL = 'harishramu9344@gmail.com';
+const GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}`;
+const WHATSAPP = 'https://wa.me/971582177359';
+const LINKEDIN = 'https://www.linkedin.com/in/harishramamoorthy/';
+const GITHUB = 'https://github.com/harishramamoorth';
+
+const phones = [
+  { label: 'UAE', value: '+971 50 620 9017', href: 'tel:+971506209017' },
+  { label: 'India', value: '+91 93445 08260', href: 'tel:+919344508260' },
+  { label: 'WhatsApp', value: '+971 58 217 7359', href: WHATSAPP },
 ];
 
-const Contact = () => {
-  const [copiedId, setCopiedId] = useState(null);
+const socials = [
+  { label: 'Email', href: GMAIL, Icon: Mail },
+  { label: 'WhatsApp', href: WHATSAPP, Icon: MessageCircle },
+  { label: 'LinkedIn', href: LINKEDIN, Icon: Linkedin },
+  { label: 'GitHub', href: GITHUB, Icon: Github },
+];
 
-  // Handles copying text securely
-  const handleCopy = (e, text, id) => {
-    e.preventDefault(); 
-    e.stopPropagation(); // Stops the card's native link from opening when you click 'copy'
-    
-    navigator.clipboard.writeText(text);
-    setCopiedId(id);
-    
-    setTimeout(() => {
-      setCopiedId(null);
-    }, 2000);
+const pages = ['Home', 'Experience', 'Projects', 'Skills', 'Certifications'];
+
+const external = (href) => (href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+const heading = "font-['Staatliches',Impact,sans-serif] font-normal uppercase";
+
+const reveal = (delay = 0) => ({
+  initial: { opacity: 0, y: 30 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.2 },
+  transition: { duration: 0.6, delay },
+});
+
+const Button = ({ href, children }) => (
+  <a href={href} {...external(href)}
+    className="group mt-3 flex w-full items-center justify-center gap-3 rounded-full bg-black px-6 py-3.5 sm:mt-4 sm:inline-flex sm:w-auto text-sm font-medium text-white transition-transform hover:-translate-y-1">
+    {children}
+    <ArrowRight size={16} className="transition-transform group-hover:translate-x-1.5" />
+  </a>
+);
+
+const Contact = () => {
+  const [status, setStatus] = useState('');
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setStatus('Copied');
+    } catch {
+      setStatus('Press and hold the address to copy');
+    }
+    setTimeout(() => setStatus(''), 2500);
   };
 
   return (
-    <section id="contact" className="py-24 bg-transparent relative overflow-hidden transition-colors duration-300">
-      
-      {/* Deep Space Background Pattern & Orbs */}
-      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] bg-[radial-gradient(#888_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
-      <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] bg-cyan-900/10 dark:bg-cyan-600/10 blur-[150px] rounded-full pointer-events-none animate-pulse duration-[8s]"></div>
-      <div className="absolute bottom-[-10%] left-[-10%] w-[400px] h-[400px] bg-blue-900/10 dark:bg-blue-600/10 blur-[150px] rounded-full pointer-events-none animate-pulse duration-[10s] delay-700"></div>
+    <MotionConfig reducedMotion="user">
+      {/* !p-0 / !m-0 override global section spacing; the shadow paints over any gap left below */}
+      <section id="contact" className="relative !m-0 bg-[#431407] !p-0 text-black shadow-[0_120px_0_0_#431407]">
+        <style>{"@import url('https://fonts.googleapis.com/css2?family=Staatliches&display=swap');"}</style>
 
-      <div className="container-custom relative z-10">
-        
-        {/* Premium Header */}
-        <div className="text-center mb-12 sm:mb-20 animate-fade-up">
-          <div className="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-4 sm:mb-6 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
-            Get In Touch
-          </div>
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white tracking-tighter mb-4 sm:mb-6">
-            Let's <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600">Connect</span>
-          </h2>
-          <div className="w-20 sm:w-24 h-1.5 bg-gradient-to-r from-cyan-500 to-purple-600 rounded-full mx-auto mb-4 sm:mb-6"></div>
-          <p className="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-base sm:text-lg md:text-xl font-medium px-2">
-            Have a project in mind or looking for a developer? Let's discuss how I can help bring your ideas to life.
-          </p>
+        {/* Heading */}
+        <div className="bg-white">
+          <motion.div {...reveal()} className="mx-auto max-w-6xl px-5 pb-6 pt-8 md:py-20">
+            <h2 className={`${heading} text-[clamp(2.8rem,13vw,7rem)] leading-none`}>Contact me</h2>
+            <p className="mt-2 max-w-md text-sm leading-relaxed sm:text-lg">
+              Have a project in mind or looking for a developer? Don’t hesitate to reach out, and let’s have a conversation.
+            </p>
+          </motion.div>
         </div>
-        
-        <div className="max-w-6xl mx-auto grid lg:grid-cols-5 gap-6 sm:gap-10 items-stretch">
-          
-          {/* Left Column: Contact Methods Grid */}
-          <div className="lg:col-span-3 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-            {contactMethods.map((item) => (
-              <div 
-                key={item.id}
-                className={`group relative p-[1px] rounded-2xl bg-gradient-to-b from-gray-200 to-transparent dark:from-white/10 dark:to-transparent transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-1 ${item.glow}`}
-              >
-                {/* Glowing Border effect on hover */}
-                <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${item.theme} opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10`}></div>
 
-                {/* Invisible link overlay covering the card */}
-                {item.href && (
-                  <a 
-                    href={item.href} 
-                    target={item.href.startsWith('http') ? "_blank" : "_self"} 
-                    rel="noopener noreferrer" 
-                    className="absolute inset-0 z-10 cursor-pointer"
-                    aria-label={`Go to ${item.title}`}
-                  ></a>
-                )}
-
-                {/* Inner Card */}
-                <div className="relative z-0 h-full flex items-center gap-3.5 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#080d1a] overflow-hidden">
-                  
-                  {/* Hover Glare */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-white/40 via-transparent to-transparent dark:from-white/5 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-500 rounded-2xl"></div>
-
-                  {/* Icon Box */}
-                  <div className={`relative z-0 p-2.5 sm:p-3 rounded-xl bg-gradient-to-br ${item.theme} text-white shadow-md transform transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3 shrink-0`}>
-                    {item.icon}
-                  </div>
-
-                  {/* Text Details */}
-                  <div className="flex-1 min-w-0 relative z-0">
-                    <h3 className="font-bold text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 uppercase tracking-widest mb-0.5 sm:mb-1">
-                      {item.title}
-                    </h3>
-                    <p className="font-semibold text-xs sm:text-sm md:text-base text-gray-900 dark:text-white truncate transition-colors group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-gray-900 group-hover:to-gray-500 dark:group-hover:from-white dark:group-hover:to-gray-300">
-                      {item.value}
-                    </p>
-                  </div>
-
-                  {/* Action Icons (Right side) */}
-                  <div className="flex items-center gap-1 relative z-20 shrink-0">
-                    
-                    {/* Copy Button (Only renders if copyValue exists) */}
-                    {item.copyValue && (
-                      <button 
-                        onClick={(e) => handleCopy(e, item.copyValue, item.id)}
-                        title="Copy to clipboard"
-                        className="p-1.5 sm:p-2 rounded-lg text-gray-400 hover:text-cyan-600 dark:hover:text-cyan-400 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-300 cursor-pointer"
-                      >
-                        {copiedId === item.id ? (
-                          <Check size={18} className="text-emerald-500 animate-[scale-in_0.2s_ease-out]" />
-                        ) : (
-                          <Copy size={18} />
-                        )}
-                      </button>
-                    )}
-
-                    {/* Navigation Arrow */}
-                    {item.href && (
-                      <div className="p-1.5 sm:p-2 text-gray-300 dark:text-gray-600 group-hover:text-gray-900 dark:group-hover:text-white transition-colors duration-300 pointer-events-none">
-                        <ArrowUpRight size={18} className="transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
-                      </div>
-                    )}
-
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          {/* Right Column: CTA Card */}
-          <div className="lg:col-span-2 relative p-[1px] rounded-2xl sm:rounded-[2rem] bg-gradient-to-b from-cyan-400 to-purple-600 shadow-[0_0_40px_-10px_rgba(6,182,212,0.3)] transition-transform duration-700 hover:-translate-y-2">
-            
-            <div className="relative h-full p-5 sm:p-8 md:p-10 flex flex-col items-center justify-center text-center rounded-2xl sm:rounded-[2rem] bg-white dark:bg-[#080d1a] overflow-hidden">
-              
-              {/* Internal ambient glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 pointer-events-none"></div>
-              <div className="absolute -top-20 -right-20 w-40 h-40 bg-cyan-500/20 blur-3xl rounded-full pointer-events-none"></div>
-              <div className="absolute -bottom-20 -left-20 w-40 h-40 bg-purple-500/20 blur-3xl rounded-full pointer-events-none"></div>
-
-              {/* Status Indicator */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 mb-6 sm:mb-8 relative z-10">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-[10px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase tracking-widest">Available for Work</span>
-              </div>
-
-              <div className="relative p-3.5 sm:p-4 rounded-full bg-gray-50 dark:bg-[#151f38] mb-4 sm:mb-6 z-10 border border-gray-100 dark:border-white/5 shadow-inner">
-                <Globe className="w-9 h-9 sm:w-12 sm:h-12 text-cyan-500" />
-              </div>
-              
-              <h3 className="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mb-3 sm:mb-4 z-10 break-words max-w-full">Let's Work Together</h3>
-              <p className="text-gray-600 dark:text-gray-300 mb-6 sm:mb-8 z-10 text-base sm:text-lg leading-relaxed">
-                Whether you have a question, a project proposal, or just want to say hi, my inbox is always open.
+        {/* Details band */}
+        <div className="bg-[#FAFAFA] py-6 md:py-14">
+          <div className="mx-auto grid max-w-6xl gap-7 px-5 lg:grid-cols-[1.3fr_1fr_auto] lg:gap-12">
+            <motion.div {...reveal()} className="min-w-0">
+              <h3 className={`${heading} text-3xl text-orange-500`}>Get in touch</h3>
+              <p className="mt-1 max-w-sm text-sm text-slate-600">
+                Want to connect or have a question? Send me an email.
               </p>
-              
-              <a 
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=harishramu9344@gmail.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/btn w-full flex items-center justify-center gap-2.5 sm:gap-3 py-3.5 sm:py-4 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-base sm:text-lg shadow-lg shadow-cyan-500/25 transition-all hover:shadow-cyan-500/40 hover:-translate-y-1 relative overflow-hidden z-10"
-              >
-                {/* Shimmer Light Ray */}
-                <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[25deg] group-hover/btn:animate-[shimmer_1.5s_infinite] transition-all z-0"></div>
-                
-                <Send size={18} className="relative z-10 transition-transform group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" /> 
-                <span className="relative z-10 tracking-wide">Send an Email</span>
+              <a href={GMAIL} {...external(GMAIL)}
+                className={`${heading} mt-3 block text-[clamp(1.35rem,5.8vw,2.6rem)] leading-tight underline-offset-8 transition-colors [overflow-wrap:anywhere] hover:text-orange-500 hover:underline`}>
+                harishramu9344<wbr />@gmail.com
+              </a>
+              <button type="button" onClick={copyEmail}
+                className="mt-2 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-200 bg-white px-4 text-sm text-slate-600 transition-colors hover:text-orange-500">
+                {status === 'Copied' ? <Check size={15} className="text-orange-500" /> : <Copy size={15} />}
+                <span aria-live="polite">{status || 'Copy email'}</span>
+              </button>
+
+              <ul className="mt-4 divide-y divide-slate-200 border-y border-slate-200">
+                {phones.map(({ label, value, href }) => (
+                  <li key={label}>
+                    <a href={href} {...external(href)} className="group flex min-h-[52px] items-center justify-between gap-3 py-2 active:bg-orange-50">
+                      <span className="text-xs uppercase tracking-widest text-slate-500 transition-colors group-hover:text-orange-500">{label}</span>
+                      <span className={`${heading} text-2xl transition-all group-hover:-translate-x-2 group-hover:text-orange-500`}>{value}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+
+            <motion.div {...reveal(0.1)}>
+              <h3 className={`${heading} text-3xl text-orange-500`}>Send a message</h3>
+              <p className="mt-1 text-sm text-slate-600">
+                Share your project idea or a question on WhatsApp. My inbox is always open.
+              </p>
+              <Button href={WHATSAPP}>Send message</Button>
+
+              <h3 className={`${heading} mt-8 text-3xl text-orange-500`}>Work with me</h3>
+              <p className="mt-1 text-sm text-slate-600">
+                I’m available for work. Connect on LinkedIn to talk about roles and collaborations.
+              </p>
+              <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
+                <Button href={LINKEDIN}>Connect now</Button>
+                <a href="/Harish_R_Full_Stack_Developer_Resume%20.pdf" download="Harish_R_Full_Stack_Developer_Resume.pdf"
+                  className="mt-3 flex items-center justify-center gap-2 rounded-full border border-black px-6 py-3 sm:mt-4 sm:inline-flex text-sm font-medium transition-all duration-300 hover:border-orange-500 hover:bg-orange-500 hover:text-white">
+                  Download Resume
+                </a>
+              </div>
+
+              <p className="mt-6 flex items-center gap-2 text-sm font-medium">
+                <MapPin size={16} className="text-orange-500" /> Dubai, UAE
+                <span className="ml-2 h-2.5 w-2.5 animate-pulse rounded-full bg-emerald-500" /> Available
+              </p>
+            </motion.div>
+
+            <ul className="hidden gap-3 sm:flex lg:flex-col">
+              {socials.map(({ label, href, Icon }, i) => (
+                <motion.li key={label} {...reveal(0.15 + i * 0.08)}>
+                  <a href={href} {...external(href)} aria-label={label}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-200/70 transition-all hover:rotate-12 hover:bg-black hover:text-white">
+                    <Icon size={18} />
+                  </a>
+                </motion.li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Closing banner */}
+        <div className="relative overflow-hidden bg-gradient-to-b from-black via-[#160b02] to-[#431407] px-4 pt-10 text-center text-white md:pt-20"
+          style={{ paddingBottom: 'calc(1.25rem + env(safe-area-inset-bottom, 0px))' }}>
+          <h2 className="relative bg-gradient-to-b from-white via-orange-100 to-orange-400 bg-clip-text text-[clamp(2.6rem,11vw,8rem)] font-extrabold uppercase leading-[0.95] tracking-tight text-transparent">
+            {['Let’s work', 'together.'].map((line, i) => (
+              <motion.span key={line} {...reveal(i * 0.15)} className="block">{line}</motion.span>
+            ))}
+          </h2>
+
+          <a href={GMAIL} {...external(GMAIL)}
+            className="group relative mx-auto mt-6 flex max-w-xl items-center gap-3 text-xs text-orange-200 transition-colors hover:text-orange-400 sm:text-lg">
+            <span>Have a project in mind?</span>
+            <span aria-hidden="true" className="relative h-[2px] min-w-[2rem] flex-1 bg-orange-500/60">
+              <motion.span className="absolute -top-[11px] right-0 text-orange-400" animate={{ x: [-8, 2, -8] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}>
+                <ArrowRight size={24} />
+              </motion.span>
+            </span>
+            <span>Say hello</span>
+          </a>
+
+          <ul className="relative mt-6 grid grid-cols-2 gap-2 text-sm text-slate-200 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-6">
+            {socials.map(({ label, href }) => (
+              <li key={label}>
+                <a href={href} {...external(href)} className="block rounded-xl border border-white/10 py-2.5 transition-colors sm:border-0 sm:py-1.5 hover:text-orange-400 hover:underline">{label}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="relative mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-5 text-xs text-slate-300 lg:flex-row">
+            <nav aria-label="Footer" className="grid w-full grid-cols-3 gap-x-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-x-4">
+              {pages.map((page) => (
+                <a key={page} href={`#${page.toLowerCase()}`} className="py-2.5 transition-colors hover:text-orange-400 sm:py-1.5">{page}</a>
+              ))}
+            </nav>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <span className="text-slate-400">© {new Date().getFullYear()} Harish R • Dubai, UAE</span>
+              <a href="#home" className="rounded-full border border-orange-500/40 px-3 py-2 font-semibold text-orange-400 transition-colors hover:bg-orange-500 hover:text-black">
+                Back to Top ↑
               </a>
             </div>
           </div>
         </div>
-      </div>
-      
-      {/* Sticky Mobile CTA */}
-      <div className="fixed bottom-4 left-4 right-4 z-40 md:hidden animate-fade-up">
-        <a 
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=harishramu9344@gmail.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/mobile flex items-center justify-center w-full gap-2.5 py-3 rounded-xl shadow-[0_8px_25px_rgba(6,182,212,0.4)] bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm backdrop-blur-md transition-all hover:scale-[1.02] overflow-hidden relative border border-white/20"
-        >
-          <div className="absolute inset-0 -translate-x-[150%] bg-gradient-to-r from-transparent via-white/30 to-transparent skew-x-[25deg] animate-[shimmer_2s_infinite] transition-all z-0"></div>
-          <Send size={18} className="relative z-10" /> 
-          <span className="relative z-10">Let's Connect</span>
-        </a>
-      </div>
-
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes shimmer {
-          100% { transform: translateX(150%); }
-        }
-        @keyframes scale-in {
-          0% { transform: scale(0.5); opacity: 0; }
-          100% { transform: scale(1); opacity: 1; }
-        }
-      `}} />
-    </section>
+      </section>
+    </MotionConfig>
   );
 };
 

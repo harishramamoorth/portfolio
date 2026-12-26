@@ -1,74 +1,100 @@
-// src/components/CustomCursor.jsx
 import { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 const CustomCursor = () => {
-    const [hoverState, setHoverState] = useState('default'); // 'default', 'hovered'
-    const [isVisible, setIsVisible] = useState(false);
+  const reduceMotion = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+  const [hovering, setHovering] = useState(false);
+  const [clicking, setClicking] = useState(false);
+  const [isOrange, setIsOrange] = useState(true);
 
-    const cursorX = useMotionValue(-100);
-    const cursorY = useMotionValue(-100);
+  useEffect(() => {
+    if (reduceMotion) return undefined;
+    const id = setInterval(() => setIsOrange((prev) => !prev), 2000);
+    return () => clearInterval(id);
+  }, [reduceMotion]);
 
-    const springConfig = { damping: 40, stiffness: 400 };
-    const cursorXSpring = useSpring(cursorX, springConfig);
-    const cursorYSpring = useSpring(cursorY, springConfig);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
-    useEffect(() => {
-        const moveCursor = (e) => {
-            cursorX.set(e.clientX);
-            cursorY.set(e.clientY);
-            if (!isVisible) setIsVisible(true);
-        };
+  const ringX = useSpring(mouseX, { stiffness: 320, damping: 28, mass: 0.4 });
+  const ringY = useSpring(mouseY, { stiffness: 320, damping: 28, mass: 0.4 });
 
-        const handleMouseOver = (e) => {
-            const target = e.target;
-            if (
-                target.tagName.toLowerCase() === 'a' ||
-                target.tagName.toLowerCase() === 'button' ||
-                target.closest('a') ||
-                target.closest('button') ||
-                target.closest('.interactive-card')
-            ) {
-                setHoverState('hovered');
-            } else {
-                setHoverState('default');
-            }
-        };
+  useEffect(() => {
+    if (reduceMotion) return undefined;
 
-        const handleMouseLeave = () => setIsVisible(false);
-        const handleMouseEnter = () => setIsVisible(true);
+    const onMove = (e) => {
+      mouseX.set(e.clientX);
+      mouseY.set(e.clientY);
+      if (!visible) setVisible(true);
+      const target = e.target?.closest?.('a, button, [role="button"], input, textarea, select');
+      setHovering(Boolean(target));
+    };
 
-        window.addEventListener('mousemove', moveCursor);
-        window.addEventListener('mouseover', handleMouseOver);
-        document.addEventListener('mouseleave', handleMouseLeave);
-        document.addEventListener('mouseenter', handleMouseEnter);
+    const onDown = () => setClicking(true);
+    const onUp = () => setClicking(false);
+    const onLeave = () => setVisible(false);
 
-        return () => {
-            window.removeEventListener('mousemove', moveCursor);
-            window.removeEventListener('mouseover', handleMouseOver);
-            document.removeEventListener('mouseleave', handleMouseLeave);
-            document.removeEventListener('mouseenter', handleMouseEnter);
-        };
-    }, [cursorX, cursorY, isVisible]);
+    window.addEventListener('mousemove', onMove, { passive: true });
+    window.addEventListener('mousedown', onDown);
+    window.addEventListener('mouseup', onUp);
+    document.addEventListener('mouseleave', onLeave);
 
-    return (
-        <motion.div
-            className="fixed top-0 left-0 w-8 h-8 rounded-full pointer-events-none z-[10000] mix-blend-difference border-2 border-cyan-500 bg-transparent hidden md:block"
-            style={{
-                x: cursorXSpring,
-                y: cursorYSpring,
-                translateX: "-50%",
-                translateY: "-50%",
-            }}
-            animate={{
-                scale: hoverState === 'hovered' ? 2.5 : 1,
-                backgroundColor: hoverState === 'hovered' ? "rgb(6, 182, 212)" : "rgba(6, 182, 212, 0)",
-                borderColor: "rgb(6, 182, 212)",
-                opacity: isVisible ? 1 : 0
-            }}
-            transition={{ type: "spring", stiffness: 400, damping: 40 }}
-        />
-    );
+    return () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mouseup', onUp);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }, [mouseX, mouseY, visible, reduceMotion]);
+
+  if (reduceMotion || !visible) return null;
+
+  return (
+    <>
+      {/* Outer Smooth Spring Ring */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: ringX,
+          y: ringY,
+          translateX: '-50%',
+          translateY: '-50%',
+        }}
+        animate={{
+          scale: clicking ? 0.75 : hovering ? 1.65 : 1,
+          borderColor: isOrange
+            ? (hovering ? 'rgba(249, 115, 22, 0.95)' : 'rgba(249, 115, 22, 0.65)')
+            : (hovering ? 'rgba(56, 189, 248, 0.95)' : 'rgba(56, 189, 248, 0.65)'),
+          backgroundColor: hovering
+            ? (isOrange ? 'rgba(249, 115, 22, 0.12)' : 'rgba(56, 189, 248, 0.12)')
+            : 'transparent',
+        }}
+        transition={{ duration: 0.45 }}
+        className="pointer-events-none fixed left-0 top-0 z-[99999] hidden h-8 w-8 rounded-full border-2 md:block will-change-transform"
+      />
+
+      {/* Inner Precision Dot */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: mouseX,
+          y: mouseY,
+          translateX: '-50%',
+          translateY: '-50%',
+        }}
+        animate={{
+          scale: clicking ? 1.4 : hovering ? 0.5 : 1,
+          backgroundColor: isOrange ? '#f97316' : '#38bdf8',
+          boxShadow: isOrange
+            ? '0 0 10px rgba(249,115,22,0.85)'
+            : '0 0 10px rgba(56,189,248,0.85)',
+        }}
+        transition={{ duration: 0.45 }}
+        className="pointer-events-none fixed left-0 top-0 z-[99999] hidden h-2 w-2 rounded-full md:block will-change-transform"
+      />
+    </>
+  );
 };
 
 export default CustomCursor;
