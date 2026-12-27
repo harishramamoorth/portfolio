@@ -14,11 +14,11 @@ const certifications = [
     fileUrl: '/cretificate/java.jpg', fileName: 'Billianz-Core-Java.jpg',
     desc: 'Object-oriented programming, Java fundamentals and core application development.',
   },
-  {
-    id: 'infosys-python', title: 'Python Foundation', institution: 'Infosys Springboard', type: 'unavailable',
-    fileUrl: null, fileName: null,
-    desc: 'Python syntax, data structures, algorithm logic and object-oriented programming.',
-  },
+  // {
+  //   id: 'infosys-python', title: 'Python Foundation', institution: 'Infosys Springboard', type: 'unavailable',
+  //   fileUrl: null, fileName: null,
+  //   desc: 'Python syntax, data structures, algorithm logic and object-oriented programming.',
+  // },
   {
     id: 'sss-internship', title: 'Internship Certificate', institution: 'SSS Smart Tech', type: 'pdf',
     fileUrl: '/cretificate/SSS%20Smart%20tech%20certificate.pdf', fileName: 'SSS-Smart-Tech-Internship.pdf',

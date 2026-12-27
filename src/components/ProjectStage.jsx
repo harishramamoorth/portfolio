@@ -79,7 +79,10 @@ const ProjectStage = ({ projects, onOpen }) => {
       const H = view.clientHeight;
       if (!H) return;
       const target = clamp(-rect.top / (rect.height - H));
-      smooth = smooth === null ? target : smooth + (target - smooth) * Math.min(1, dt * (W < 640 ? 14 : 9));
+      const diff = Math.abs(target - (smooth ?? target));
+      smooth = smooth === null || diff > 0.28
+        ? target
+        : smooth + (target - smooth) * Math.min(1, dt * (W < 640 ? 18 : 14));
 
       const pos = smooth * 3;
       const from = Math.min(2, Math.floor(pos));

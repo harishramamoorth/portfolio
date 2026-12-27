@@ -50,7 +50,7 @@ function App() {
 
   return (
     // Only hide default cursor on screens supporting hover
-    <div className={`bg-white text-neutral-950 transition-colors duration-300 min-h-screen ${hasHover ? 'md:cursor-none' : ''}`}>
+    <div className={`bg-black text-neutral-950 transition-colors duration-300 min-h-screen ${hasHover ? 'md:cursor-none' : ''}`}>
 
       {/* <CloudScrollTransition /> */}
 
@@ -67,13 +67,10 @@ function App() {
       {/* Main Portfolio Content (Pre-rendered for butter-smooth transition without mounting stutter) */}
       <motion.div
         key="content"
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{
-          opacity: isLoading ? 0 : 1,
-          scale: isLoading ? 0.95 : 1
-        }}
-        transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}
-        style={{ pointerEvents: isLoading ? "none" : "auto", willChange: "transform, opacity" }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: isLoading ? 0 : 1 }}
+        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+        style={{ pointerEvents: isLoading ? "none" : "auto", willChange: "opacity" }}
       >
         <Navbar />
         <main className="pb-16 md:pb-0">

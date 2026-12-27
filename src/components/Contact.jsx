@@ -79,7 +79,7 @@ const Contact = () => {
                 Want to connect or have a question? Send me an email.
               </p>
               <a href={GMAIL} {...external(GMAIL)}
-                className={`${heading} mt-3 block text-[clamp(1.35rem,5.8vw,2.6rem)] leading-tight underline-offset-8 transition-colors [overflow-wrap:anywhere] hover:text-orange-500 hover:underline`}>
+                className="font-display font-bold lowercase mt-3 block text-[clamp(1.35rem,5.8vw,2.6rem)] leading-tight underline-offset-8 transition-colors [overflow-wrap:anywhere] hover:text-orange-500 hover:underline">
                 harishramu9344<wbr />@gmail.com
               </a>
               <button type="button" onClick={copyEmail}
