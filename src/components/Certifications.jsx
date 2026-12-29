@@ -33,10 +33,10 @@ const Preview = ({ cert }) => {
   if (cert.type === 'image') {
     return <img src={cert.fileUrl} alt={`${cert.title} certificate`} loading="lazy" className="h-full w-full object-contain" />;
   }
-  if (cert.type === 'pdf' && !touch) {
+  if (cert.type === 'pdf') {
     return (
-      <iframe src={`${cert.fileUrl}#toolbar=0&navpanes=0&scrollbar=0&view=Fit`} title={`${cert.title} certificate`}
-        loading="lazy" tabIndex={-1} className="pointer-events-none h-full w-full bg-white" />
+      <iframe src={`${cert.fileUrl}#toolbar=0&navpanes=0&scrollbar=0&view=FitH`} title={`${cert.title} certificate`}
+        loading="lazy" tabIndex={-1} className="pointer-events-none h-full w-full scale-[1.55] origin-top-left lg:scale-100 bg-white" />
     );
   }
   return (

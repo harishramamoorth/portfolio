@@ -64,19 +64,19 @@ const About = () => (
           </h2>
         </motion.div>
 
-        <div className="relative z-10 -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-4 pt-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:p-0 lg:grid-cols-4">
+        <div className="relative z-10 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {services.map(({ title, Icon, tags, desc }, i) => (
             <motion.article key={title} {...reveal(i * 0.1)} whileHover={{ y: -8, transition: { duration: 0.25 } }}
-              className="group relative w-[78%] shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white/80 p-5 sm:w-auto sm:p-6 shadow-lg shadow-slate-900/5">
-              <div className="mb-3 flex items-start justify-between">
-                <span className="text-4xl font-bold text-slate-300">0{i + 1}</span>
-                <span className="flex h-14 w-14 items-center justify-center rounded-xl bg-orange-50 text-orange-500 transition-all duration-300 group-hover:rotate-6 group-hover:bg-orange-500 group-hover:text-white">
-                  <Icon size={28} />
+              className="group relative min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white/80 p-3.5 sm:p-6 shadow-lg shadow-slate-900/5">
+              <div className="mb-2 sm:mb-3 flex items-start justify-between">
+                <span className="text-2xl sm:text-4xl font-bold text-slate-300">0{i + 1}</span>
+                <span className="flex h-10 w-10 sm:h-14 sm:w-14 items-center justify-center rounded-xl bg-orange-50 text-orange-500 transition-all duration-300 group-hover:rotate-6 group-hover:bg-orange-500 group-hover:text-white">
+                  <Icon className="w-5 h-5 sm:w-7 sm:h-7" />
                 </span>
               </div>
-              <h3 className="mb-2 text-lg font-bold">{title}</h3>
-              <p className="mb-4 min-h-[72px] text-sm leading-6 text-slate-500">{desc}</p>
-              <div className="flex flex-wrap gap-2">
+              <h3 className="mb-1.5 sm:mb-2 text-sm sm:text-lg font-bold leading-tight">{title}</h3>
+              <p className="mb-3 sm:mb-4 text-xs sm:text-sm leading-5 sm:leading-6 text-slate-500">{desc}</p>
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {tags.map((tag) => (
                   <span key={tag} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700">{tag}</span>
                 ))}
@@ -87,8 +87,6 @@ const About = () => (
             </motion.article>
           ))}
         </div>
-
-        <p aria-hidden="true" className="text-center text-xs text-slate-400 sm:hidden">Swipe to see more →</p>
 
         {/* About me */}
         <div className="mt-8 grid items-end gap-2 md:mt-12 lg:grid-cols-2 lg:gap-8">
